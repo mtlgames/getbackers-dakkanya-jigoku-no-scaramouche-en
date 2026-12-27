@@ -10,7 +10,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/getbackers_en.gba --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.txt`, or `SCENE='step:N'` for story step 1-269 from `tools/debug/director.py`; never ask the user to play to a scene)
 - Warp all: `python -X utf8 tools/debug/warp_all.py [ROM] [--only NAME..]` (proof shots, `work/states/<name>.mss`; rerun after code/font/gfx changes)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/GetBackers Dakkanya - Jigoku no Scaramouche (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE 2.2.1, https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip, plus `Firmware/gba_bios.bin` from `fetch_emu.py gba-bios`; gitignored; settings in `tools/emu-config/`). Savestates: `work/states/`.
